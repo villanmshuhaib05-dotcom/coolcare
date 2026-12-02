@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CoolCare AC Services</title>
+<style>
+:root{--bg:#f4f9fc;--card:#fff;--tx:#0f2433;--mut:#5b7283;--pri:#0a84c6;--pri2:#065f93;--bd:#d6e4ee;--ok:#12805c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1620;--card:#13232f;--tx:#e8f2f8;--mut:#93aab9;--pri:#3aa7e6;--pri2:#7cc6f2;--bd:#25404f;--ok:#4cc9a0}}
+:root[data-theme="dark"]{--bg:#0b1620;--card:#13232f;--tx:#e8f2f8;--mut:#93aab9;--pri:#3aa7e6;--pri2:#7cc6f2;--bd:#25404f;--ok:#4cc9a0}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 0;gap:10px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;color:var(--pri)}
+nav a{color:var(--tx);text-decoration:none;margin-left:16px;font-size:15px}
+.hero{padding:34px 0 26px}
+.hero h1{font-size:clamp(28px,6vw,44px);line-height:1.15;margin:0 0 10px}
+.hero p{color:var(--mut);max-width:560px;margin:0 0 20px}
+.btn{display:inline-block;background:var(--pri);color:#fff;border:0;border-radius:10px;padding:12px 20px;font-size:16px;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.alt{background:transparent;color:var(--pri);border:1.5px solid var(--pri);margin-left:8px}
+h2{margin:36px 0 14px;font-size:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px}
+.card h3{margin:6px 0 4px;font-size:17px}
+.card p{margin:0;color:var(--mut);font-size:14px}
+.ico{font-size:26px}.price{margin-top:8px;font-weight:700;color:var(--pri2);font-size:14px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx);font:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.row{grid-template-columns:1fr}.btn.alt{margin:8px 0 0}}
+.msg{margin-top:14px;padding:14px;border-radius:10px;background:var(--bg);border:1px solid var(--ok);display:none}
+.msg b{color:var(--ok)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;counter-reset:s}
+.steps .card::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pri);color:#fff;font-weight:700}
+footer{margin:40px 0 24px;color:var(--mut);font-size:14px;text-align:center}
+.stars{display:flex;gap:6px;margin-top:4px}.stars button{font-size:30px;line-height:1;background:none;border:0;cursor:pointer;color:var(--bd);padding:2px}.stars button.on{color:#f5a623}
+.notice{margin-top:16px;padding:14px 16px;background:var(--card);border:1px solid var(--bd);border-left:5px solid #f5a623;border-radius:10px;font-size:15px}.notice b{color:#d98200}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 28px;margin-top:8px}.mrow{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--bd);font-size:15px}.mrow b{color:var(--pri2);white-space:nowrap}
+.hero .wish{display:inline-block;background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:8px 16px;margin:0 0 14px;color:var(--tx);font-weight:600;font-size:15px}
+.tech{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.avatar{width:56px;height:56px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:700}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center}
+@media(max-width:700px){.hero{grid-template-columns:1fr}}
+.hero-img svg{width:100%;height:auto;max-width:360px;display:block;margin:0 auto}
+.wall{fill:var(--card);stroke:var(--bd)}.acb{fill:var(--bg);stroke:var(--pri);stroke-width:3}.acp{fill:var(--card);stroke:var(--bd)}.acl{fill:var(--pri)}.acd{fill:var(--ok)}.acx{font:700 14px system-ui,sans-serif;fill:var(--pri2)}
+.air path{fill:none;stroke:var(--pri);stroke-width:3;stroke-linecap:round;opacity:.55}.sf{fill:var(--pri);opacity:.75}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.gal .card{padding:10px;text-align:center}.gal svg{width:100%;height:auto;display:block}.gal p{margin:6px 0 2px;font-weight:600;color:var(--tx);font-size:14px}
+.ft{fill:var(--pri)}.fl{fill:none;stroke:var(--pri2);stroke-width:4;stroke-linecap:round}.og{fill:#f5a623}.sk{fill:#f2c9a0}.bub{fill:none;stroke:var(--pri);stroke-width:2;opacity:.7}
+.rv{padding:12px 0;border-bottom:1px solid var(--bd)}.rv:last-child{border-bottom:0}.rv p{margin:4px 0;font-size:15px}
+details{border-bottom:1px solid var(--bd);padding:10px 0}details:last-child{border-bottom:0}summary{cursor:pointer;font-weight:600}details p{margin:8px 0 0;color:var(--mut);font-size:15px}.mi{display:block;font-size:12.5px;color:var(--mut);font-weight:400}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">❄ CoolCare AC Services</div>
+  <nav><a href="#services">Services</a><a href="#complaint">Complaint</a><a href="#pay">Pay</a><a href="#feedback">Feedback</a></nav>
+  <a class="btn" id="hcall" href="tel:+919849715260" target="_blank" rel="noopener" style="padding:8px 14px;font-size:14px">📞 <span id="hn"></span></a>
+</header>
+
+<section class="hero"><div class="hero-t">
+  <p class="wish" id="wish"></p>
+  <h1>Fast, reliable AC repair &amp; service at your doorstep</h1>
+  <p>Installation, repair, gas refilling, deep cleaning and yearly maintenance for all AC brands. Register a complaint online and pay securely once the work is done.</p>
+  <a class="btn" href="#complaint">Register a complaint</a><a class="btn alt" href="#pay">Pay online</a></div>
+  <div class="hero-img"><svg viewBox="0 0 320 250" role="img" aria-label="Split air conditioner blowing cool air" xmlns="http://www.w3.org/2000/svg"><rect class="wall" x="1" y="1" width="318" height="248" rx="20"/><rect class="acb" x="24" y="34" width="272" height="78" rx="16"/><rect class="acp" x="38" y="46" width="244" height="34" rx="10"/><rect class="acl" x="40" y="94" width="240" height="10" rx="5"/><circle class="acd" cx="264" cy="63" r="4"/><text class="acx" x="52" y="68">CoolCare</text><g class="air"><path d="M70 122 q-14 28 0 56 t0 56"/><path d="M130 122 q-14 28 0 56 t0 56"/><path d="M190 122 q-14 28 0 56 t0 56"/><path d="M250 122 q-14 28 0 56 t0 56"/></g><g class="sf" font-size="22"><text x="96" y="160">❄</text><text x="216" y="150">❄</text><text x="156" y="210">❄</text><text x="36" y="214" font-size="16">❄</text><text x="274" y="208" font-size="16">❄</text></g></svg></div>
+</section>
+
+<section id="technician">
+  <div class="card tech">
+    <div class="avatar" id="tav"></div>
+    <div style="flex:1;min-width:180px"><div style="font-size:13px;color:var(--mut)">Your AC technician</div><h3 style="margin:0;font-size:20px" id="tn"></h3><div style="color:var(--mut);font-size:14px">Call or WhatsApp: <b id="tph"></b></div></div>
+    <div class="actions" style="margin:0"><a class="btn" id="tcall" href="tel:+919849715260" target="_blank" rel="noopener">Call</a><a class="btn alt" id="twa" target="_blank" rel="noopener" style="margin-left:0">WhatsApp</a></div>
+  </div>
+</section>
+
+<section id="services">
+  <h2>Our services</h2>
+  <div class="grid">
+    <div class="card"><div class="ico">🔧</div><h3>AC repair</h3><p>Not cooling, noise, water leakage, PCB or compressor faults.</p><div class="price">₹1,200</div></div>
+    <div class="card"><div class="ico">🧼</div><h3>Service &amp; deep cleaning</h3><p>Jet-pump wash of indoor and outdoor units for better cooling.</p><div class="price">₹1,200</div></div>
+    <div class="card"><div class="ico">⛽</div><h3>Gas refilling</h3><p>Leak check and gas top-up or full refill. Price depends on gas type.</p><div class="price" id="gp"></div></div>
+    <div class="card"><div class="ico">🛠</div><h3>Installation</h3><p>Split and window AC installation with copper piping.</p><div class="price">₹1,800</div></div>
+    <div class="card"><div class="ico">📦</div><h3>Uninstallation</h3><p>Safe removal of your AC with gas pump-down.</p><div class="price">₹1,200</div></div>
+    <div class="card"><div class="ico">🚚</div><h3>Relocation</h3><p>Removal, shifting and re-fitting at your new place.</p><div class="price">₹1,800</div></div>
+    <div class="card"><div class="ico">🔁</div><h3>Uninstallation + Relocation</h3><p>Complete package: remove your AC, shift it and re-fit it at your new place.</p><div class="price">₹2,800</div></div>
+    <div class="card"><div class="ico">📅</div><h3>Premium yearly plan (AMC)</h3><p>Includes AC washing and checking for non-physical issues. Physical damage and spare parts are not included.</p><div class="price">₹2,000 / year</div></div>
+  </div>
+<div class="notice"><b>Important notice:</b> The prices shown above cover the service only. They do not include any other physical items or materials (for example spare parts, pipes, wiring or stands). If any such items are needed, they will be charged separately.</div>
+</section>
+
+<section id="info">
+  <h2>Service information</h2>
+  <div class="card">
+    <details><summary>AC repair</summary><p>We find and fix problems such as the AC not cooling, strange noise, water leakage, the AC not turning on, or remote and display faults. If a spare part is needed, it is charged separately.</p></details>
+    <details><summary>Service &amp; deep cleaning</summary><p>Cleaning of the filters, coils and drain of the indoor and outdoor units. This improves cooling and helps reduce power use. Cleaning once or twice a year is a good habit.</p></details>
+    <details><summary>Gas refilling</summary><p>We check for leaks, then top up or refill the gas. The price depends on the gas type, which is written on the label of your outdoor unit (for example R22, R32 or R410A).</p></details>
+    <details><summary>Installation</summary><p>Fitting a new split or window AC: mounting the indoor and outdoor units, connecting the piping and testing the cooling. Materials such as copper piping, stand and wiring are charged separately.</p></details>
+    <details><summary>Uninstallation</summary><p>Safe removal of your AC from the wall, including the gas pump-down step, so the unit is ready to be moved or stored.</p></details>
+    <details><summary>Relocation</summary><p>Shifting your AC to a new place and fitting it again there. Choose the combined package if you also need the AC removed from your old place.</p></details>
+    <details><summary>Uninstallation + Relocation</summary><p>The complete package: we remove your AC, shift it and re-fit it at your new place, at one fixed price.</p></details>
+    <details><summary>Premium yearly plan</summary><p>Includes AC washing and checking for non-physical issues for the year. Physical damage and spare parts are not included.</p></details>
+  </div>
+</section>
+
+<section id="gallery">
+  <h2>What we do</h2>
+  <div class="gal">
+    <div class="card"><svg viewBox="0 0 160 130" role="img" aria-label="Outdoor AC unit" xmlns="http://www.w3.org/2000/svg"><rect class="wall" x="1" y="1" width="158" height="128" rx="14"/><rect class="acb" x="20" y="18" width="120" height="94" rx="10"/><circle class="acp" cx="80" cy="65" r="34"/><g class="fl"><path d="M80 65 L80 36"/><path d="M80 65 L105 80"/><path d="M80 65 L55 80"/></g><circle class="acl" cx="80" cy="65" r="6"/></svg><p>Outdoor unit care</p></div>
+    <div class="card"><svg viewBox="0 0 160 130" role="img" aria-label="AC deep cleaning" xmlns="http://www.w3.org/2000/svg"><rect class="wall" x="1" y="1" width="158" height="128" rx="14"/><rect class="acb" x="20" y="16" width="120" height="40" rx="10"/><rect class="acl" x="28" y="44" width="104" height="6" rx="3"/><path class="ft" d="M52 70 q7 11 0 18 q-7 -7 0 -18z"/><path class="ft" d="M82 74 q7 11 0 18 q-7 -7 0 -18z"/><path class="ft" d="M112 70 q7 11 0 18 q-7 -7 0 -18z"/><circle class="bub" cx="40" cy="108" r="8"/><circle class="bub" cx="72" cy="114" r="5"/><circle class="bub" cx="104" cy="106" r="9"/><circle class="bub" cx="128" cy="114" r="5"/></svg><p>Deep cleaning</p></div>
+    <div class="card"><svg viewBox="0 0 160 130" role="img" aria-label="AC technician with toolbox" xmlns="http://www.w3.org/2000/svg"><rect class="wall" x="1" y="1" width="158" height="128" rx="14"/><rect class="ft" x="56" y="60" width="48" height="52" rx="12"/><circle class="sk" cx="80" cy="42" r="17"/><path class="og" d="M61 38 a19 19 0 0 1 38 0z"/><rect class="og" x="58" y="36" width="44" height="5" rx="2"/><rect class="og" x="100" y="86" width="36" height="24" rx="5"/><path class="fl" d="M110 86 v-6 h16 v6"/></svg><p>Expert technician</p></div>
+    <div class="card"><svg viewBox="0 0 160 130" role="img" aria-label="AC gas cylinder" xmlns="http://www.w3.org/2000/svg"><rect class="wall" x="1" y="1" width="158" height="128" rx="14"/><rect class="acl" x="72" y="14" width="16" height="14" rx="3"/><rect class="acb" x="54" y="26" width="52" height="88" rx="14"/><rect class="acp" x="54" y="54" width="52" height="28"/><text class="acx" x="80" y="73" text-anchor="middle">GAS</text><g class="sf" font-size="18"><text x="18" y="58">❄</text><text x="122" y="90">❄</text></g></svg><p>Gas refilling</p></div>
+  </div>
+</section>
+
+<section id="materials">
+  <h2>Materials price list</h2>
+  <div class="card">
+    <p class="note" style="margin:0">These materials and spare parts are not included in the service prices. You can select them in the complaint form below.</p>
+    <div class="mgrid" id="mlist"></div>
+    <div class="notice"><b>Advice:</b> If you don’t know which materials are needed to solve your problem, please call our technician on <b id="ph3"></b> to get it explained clearly before you choose.<div class="actions"><a class="btn" id="callA" href="tel:+919849715260" target="_blank" rel="noopener">Call technician</a><a class="btn alt" id="waA" target="_blank" rel="noopener" style="margin-left:0">WhatsApp</a></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>How it works</h2>
+  <div class="steps">
+    <div class="card"><h3>Register</h3><p>Fill the complaint form below.</p></div>
+    <div class="card"><h3>We call you</h3><p>We confirm the time and send a technician.</p></div>
+    <div class="card"><h3>Service done</h3><p>Problem fixed, bill shared with you.</p></div>
+    <div class="card"><h3>Pay online</h3><p>Pay by UPI or card from this page.</p></div>
+  </div>
+</section>
+
+<section id="complaint">
+  <h2>Register a complaint</h2>
+  <div class="card">
+    <div class="row">
+      <div><label for="n">Your name</label><input id="n" autocomplete="name"></div>
+      <div><label for="p">Mobile number</label><input id="p" inputmode="numeric" maxlength="10" autocomplete="tel"></div>
+    </div>
+    <label for="a">Full address</label><textarea id="a" rows="2"></textarea>
+    <label for="km">Distance from our service location (km)</label><input id="km" type="number" min="0" inputmode="decimal" placeholder="e.g. 25">
+    <p class="note" style="margin:4px 0 0">We accept complaints within <span id="mk"></span> km. Not sure of the distance? Call us on <span id="ph4"></span>.</p>
+    <div class="row">
+      <div><label for="t">AC type</label><select id="t"><option>Split AC</option><option>Window AC</option><option>Cassette / Ducted</option><option>Not sure</option></select></div>
+      <div><label for="b">Brand</label><input id="b" placeholder="e.g. LG, Voltas, Daikin"></div>
+    </div>
+    <div class="row">
+      <div><label for="s">Service needed</label><select id="s"><option>Repair</option><option>Service &amp; cleaning</option><option>Gas refilling</option><option>Installation</option><option>Uninstallation</option><option>Relocation</option><option>Uninstallation + Relocation</option><option>Premium yearly plan</option></select></div>
+      <div><label for="d">Preferred date</label><input id="d" type="date"></div>
+    </div>
+    <div id="gw" style="display:none"><label for="g">Gas type (see label on outdoor unit)</label><select id="g"></select></div>
+    <label for="i">Describe the problem</label><textarea id="i" rows="3" placeholder="e.g. AC is not cooling, water dripping from indoor unit"></textarea>
+    <label>Extra materials (optional, charged separately)</label>
+    <p class="note" style="margin:0 0 6px"><b>Advice:</b> If you don’t know which materials are needed to solve your problem, leave this blank and call our technician on <span id="ph2"></span> to get it explained clearly.</p>
+    <div id="mat"></div>
+    <p class="note"><b>Note:</b> Service prices do not include spare parts or other physical items, which are charged separately.</p>
+    <p style="margin:14px 0 0"><button class="btn" id="sub" type="button">Submit complaint</button></p>
+    <div class="msg" id="ok"></div>
+  </div>
+</section>
+
+<section id="pay">
+  <h2>Pay online</h2>
+  <div class="card">
+    <div class="row">
+      <div><label for="cid">Complaint ID</label><input id="cid" placeholder="e.g. AC-482913"></div>
+      <div><label for="amt">Amount (₹)</label><input id="amt" type="number" readonly aria-readonly="true" placeholder="Fixed from your complaint"></div>
+    </div>
+    <label for="pm">Payment method</label>
+    <select id="pm"><option value="upi">UPI (GPay, PhonePe, Paytm…)</option><option value="card">Debit / credit card</option><option value="nb">Net banking</option><option value="off">Pay offline (cash to technician)</option></select>
+    <p style="margin:14px 0 0"><button class="btn" id="pay-btn" type="button">Pay now</button></p>
+    <div class="msg" id="pm-msg"></div>
+    <p class="note">Payments go to the technician’s account. You’ll receive a receipt on WhatsApp after payment.</p>
+  </div>
+</section>
+
+<section id="reviews">
+  <h2>Past complaints &amp; customer feedback</h2>
+  <div class="card" id="rvlist"></div>
+</section>
+
+<section id="feedback">
+  <h2>Rate our service</h2>
+  <div class="card">
+    <label>Your rating</label>
+    <div class="stars" id="stars"><button type="button" aria-label="1 star">★</button><button type="button" aria-label="2 stars">★</button><button type="button" aria-label="3 stars">★</button><button type="button" aria-label="4 stars">★</button><button type="button" aria-label="5 stars">★</button></div>
+    <div class="row">
+      <div><label for="fn">Your name (optional)</label><input id="fn"></div>
+      <div><label for="fc">Complaint ID (optional)</label><input id="fc" placeholder="e.g. AC-482913"></div>
+    </div>
+    <label for="ft">Your feedback</label><textarea id="ft" rows="3" placeholder="How was the technician and the service?"></textarea>
+    <p style="margin:14px 0 0"><button class="btn" id="fb-btn" type="button">Submit feedback</button></p>
+    <div class="msg" id="fb-msg"></div>
+  </div>
+</section>
+
+<footer>CoolCare AC Services · Open daily 8 AM – 8 PM · Call/WhatsApp <span id="ph"></span></footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+// ===== EDIT THESE =====
+var CONFIG={
+  business:"CoolCare AC Services",
+  whatsapp:"919849715260",      // country code + number, no + or spaces
+  phoneShow:"+91 98497 15260",
+  maxKm:60,                    // service area limit in km
+  technician:"Reyaz",
+  upiId:"6301141834@ybl",         // your UPI ID
+  gatewayLink:""                // optional: Razorpay/PayU payment-page link for cards & net banking
+};
+// =======================
+var $=function(i){return document.getElementById(i)};
+$("ph").textContent=CONFIG.phoneShow;$("ph2").textContent=CONFIG.phoneShow;$("hn").textContent=CONFIG.phoneShow;$("ph3").textContent=CONFIG.phoneShow;$("hcall").href="tel:+"+CONFIG.whatsapp;$("mk").textContent=CONFIG.maxKm;$("tn").textContent=CONFIG.technician;$("tav").textContent=CONFIG.technician.charAt(0);$("tph").textContent=CONFIG.phoneShow;$("twa").href="https://wa.me/"+CONFIG.whatsapp;
+(function(){var h=new Date().getHours(),g=h<12?"Good morning":h<17?"Good afternoon":"Good evening";$("wish").textContent=g+"! 👋 Welcome to "+CONFIG.business+". Wishing you a cool and comfortable day ❄️";})();$("ph4").textContent=CONFIG.phoneShow;
+$("callA").href="tel:+"+CONFIG.whatsapp;$("waA").href="https://wa.me/"+CONFIG.whatsapp;
+var GAS={"R22":1800,"R32":2200,"R410A":2500,"R290":2400,"R134a":2000,"R407C":2600}; // edit gas prices here
+var SVC={"Installation":1800,"Uninstallation":1200,"Relocation":1800,"Uninstallation + Relocation":2800,"Premium yearly plan":2000}; // edit service prices here
+var inr=function(n){return "₹"+n.toLocaleString("en-IN")};
+(function(){var gp=[],g=$("g");for(var k in GAS){gp.push(k+" "+inr(GAS[k]));var o=document.createElement("option");o.value=k;o.textContent=k+" – "+inr(GAS[k]);g.appendChild(o);}$("gp").textContent=gp.join(" · ");})();
+$("s").onchange=function(){$("gw").style.display=this.value==="Gas refilling"?"block":"none"};
+var MAT=[["Copper piping (per ft)",500],["Pipe insulation (per ft)",40],["Outdoor stand / bracket",700],["Drain pipe (per metre)",50],["Power wire (per metre)",80],["MCB / switch",400],["Stabilizer",1800],["Remote control",350],["Capacitor",450],["Temperature sensor",300],["PCB / control board",3500],["Indoor fan motor",2500],["Outdoor fan motor",2800],["Compressor",9000],["Anti-vibration pads (set)",150],["Outdoor unit cover",500]]; // edit material prices here
+var MI={"Copper piping (per ft)":"Carries the refrigerant between the indoor and outdoor units.","Pipe insulation (per ft)":"Covers the pipe to stop heat loss and water dripping.","Outdoor stand / bracket":"Metal support that holds the outdoor unit on the wall.","Drain pipe (per metre)":"Carries water from the indoor unit to the outside.","Power wire (per metre)":"Supplies electricity to the AC.","MCB / switch":"Protects the AC from overload and lets you switch it off safely.","Stabilizer":"Keeps the voltage steady to protect your AC.","Remote control":"Replacement remote to operate the AC.","Capacitor":"Helps the compressor and fan motors start and run.","Temperature sensor":"Tells the AC the room temperature so it cools properly.","PCB / control board":"The electronic board that controls the AC.","Indoor fan motor":"Runs the fan inside the indoor unit that blows the cool air.","Outdoor fan motor":"Runs the fan in the outdoor unit that cools the compressor and coil.","Compressor":"The main part that pumps the refrigerant. It is the costliest part.","Anti-vibration pads (set)":"Rubber pads under the outdoor unit to reduce noise and vibration.","Outdoor unit cover":"Protects the outdoor unit from dust and rain."};
+MAT.forEach(function(m){var r=document.createElement("div");r.className="mrow";var s=document.createElement("span");s.textContent=m[0];var inf=document.createElement("small");inf.className="mi";inf.textContent=MI[m[0]]||"";s.appendChild(inf);var b=document.createElement("b");b.textContent=inr(m[1]);r.appendChild(s);r.appendChild(b);$("mlist").appendChild(r);});
+var matRows=[];
+MAT.forEach(function(m){
+  var r=document.createElement("div");r.style.cssText="display:flex;align-items:center;gap:10px;margin:6px 0;flex-wrap:wrap";
+  var lb=document.createElement("label");lb.style.cssText="display:flex;align-items:center;gap:8px;margin:0;font-weight:500;flex:1;min-width:200px";
+  var cb=document.createElement("input");cb.type="checkbox";cb.style.width="auto";
+  lb.appendChild(cb);lb.appendChild(document.createTextNode(m[0]+" – "+inr(m[1])));
+  var q=document.createElement("input");q.type="number";q.min="1";q.value="1";q.style.width="80px";q.setAttribute("aria-label","Quantity");
+  r.appendChild(lb);r.appendChild(q);$("mat").appendChild(r);matRows.push({cb:cb,q:q,n:m[0],p:m[1]});
+});
+function matList(){return matRows.filter(function(x){return x.cb.checked&&parseInt(x.q.value)>0}).map(function(x){var n=parseInt(x.q.value);return {n:x.n,q:n,t:n*x.p}})}
+$("d").min=new Date().toISOString().slice(0,10);
+
+function saveC(id,f,s,a){try{var all=JSON.parse(localStorage.getItem("acc")||"[]");all.push({id:id,f:f,s:s,a:a});localStorage.setItem("acc",JSON.stringify(all))}catch(e){}}
+function amtFor(id){var a=0;try{JSON.parse(localStorage.getItem("acc")||"[]").forEach(function(x){if(x.id===id&&x.a)a=x.a})}catch(e){}return a}
+$("cid").oninput=function(){var a=amtFor(this.value.trim().toUpperCase());$("amt").value=a||""};
+function newId(){return "AC-"+Math.floor(100000+Math.random()*900000)}
+$("sub").onclick=function(){
+  var f={n:$("n").value.trim(),p:$("p").value.trim(),a:$("a").value.trim(),t:$("t").value,b:$("b").value.trim(),s:$("s").value,d:$("d").value,i:$("i").value.trim()};
+  var box=$("ok");box.style.display="block";
+  if(!f.n||!/^[6-9]\d{9}$/.test(f.p)||!f.a||!f.i){
+    box.style.borderColor="#c0392b";box.textContent="Please fill name, a valid 10-digit mobile number, address and problem details.";return;
+  }
+  var km=parseFloat($("km").value);
+  if(isNaN(km)||km<0){box.style.borderColor="#c0392b";box.textContent="Please enter your distance from our service location in km. Not sure? Call us on "+CONFIG.phoneShow+".";return;}
+  if(km>CONFIG.maxKm){box.style.borderColor="#c0392b";box.textContent="Sorry, we accept complaints only within "+CONFIG.maxKm+" km, and your location is "+km+" km away. Please call us on "+CONFIG.phoneShow+" to check.";return;}
+  box.style.borderColor="";
+  var id="AC-"+Math.floor(100000+Math.random()*900000);
+  
+  var ml=matList(),mt=ml.reduce(function(s,x){return s+x.t},0),matText=ml.length?"\nExtra materials: "+ml.map(function(x){return x.n+" x"+x.q+" = "+inr(x.t)}).join("; ")+" (Materials total "+inr(mt)+")":"";
+  var cw="https://wa.me/91"+f.p+"?text=",okMsg="🟢 Your AC complaint "+id+" is ACCEPTED. Our technician will contact you shortly to confirm the visit. - "+CONFIG.business,noMsg="🔴 Sorry, your AC complaint "+id+" is NOT ACCEPTED. Please call us on "+CONFIG.phoneShow+" for details. - "+CONFIG.business,replyLinks="\n\nReply to customer (tap one):\n🟢 Accept: "+cw+encodeURIComponent(okMsg)+"\n🔴 Not accept: "+cw+encodeURIComponent(noMsg);
+  var text="New AC complaint "+id+"\nName: "+f.n+"\nMobile: "+f.p+"\nAddress: "+f.a+"\nDistance: "+km+" km\nAC: "+f.t+(f.b?" ("+f.b+")":"")+"\nService: "+f.s+(f.s==="Gas refilling"?" ("+$("g").value+" – "+inr(GAS[$("g").value])+")":"")+"\nDate: "+(f.d||"Any")+"\nProblem: "+f.i+matText+replyLinks;
+  box.innerHTML="";
+  var b=document.createElement("b");b.textContent="Complaint registered! Your ID: "+id;
+  box.appendChild(b);
+  box.appendChild(document.createElement("br"));
+  box.appendChild(document.createTextNode("Tap the button below to send your complaint to our technician team. We will message you on your number to say if it is accepted or not. Thank you for choosing us, and we wish you a cool and comfortable day!"));
+  var act=document.createElement("div");act.className="actions";
+  var w=document.createElement("a");w.className="btn";w.target="_blank";w.rel="noopener";w.textContent="Send on WhatsApp";
+  w.href="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(text);
+  act.appendChild(w);box.appendChild(act);
+  var amtv=(f.s==="Gas refilling"?GAS[$("g").value]:(SVC[f.s]||1200))+mt;saveC(id,f,"Accepted",amtv);$("cid").value=id;$("amt").value=amtv;
+};
+
+$("pay-btn").onclick=function(){
+  var id=$("cid").value.trim().toUpperCase(),m=$("pm").value,box=$("pm-msg"),amt=amtFor(id);$("amt").value=amt||"";
+  box.style.display="block";box.innerHTML="";box.style.borderColor="";
+  if(!id||!(amt>0)){box.style.borderColor="#c0392b";box.textContent="We could not find this complaint ID on this device. Please enter the ID you got after registering, or call us on "+CONFIG.phoneShow+".";return;}
+  var a=document.createElement("a");a.className="btn";a.target="_blank";a.rel="noopener";
+  if(m==="upi"){
+    var q="pa="+encodeURIComponent(CONFIG.upiId)+"&pn="+encodeURIComponent(CONFIG.business)+"&am="+amt.toFixed(2)+"&cu=INR&tn="+encodeURIComponent("AC service "+id);
+    var apps=[["Google Pay","tez://upi/pay?"],["PhonePe","phonepe://pay?"],["Paytm","paytmmp://pay?"],["Other UPI app","upi://pay?"]];
+    box.appendChild(document.createTextNode("Choose your UPI app to pay ₹"+amt+" for "+id+". UPI ID: "+CONFIG.upiId));
+    var d2=document.createElement("div");d2.className="actions";
+    apps.forEach(function(x){var l=document.createElement("a");l.className="btn";l.textContent=x[0];l.href=x[1]+q;d2.appendChild(l);});
+    box.appendChild(d2);a=null;
+    var man=document.createElement("div");man.style.cssText="margin-top:14px;padding-top:12px;border-top:1px solid var(--bd)";
+    var t1=document.createElement("b");t1.textContent="App not opening or payment stuck?";
+    var t2=document.createElement("p");t2.style.cssText="margin:6px 0";t2.textContent="Copy the UPI ID or scan the QR code with any UPI app, pay ₹"+amt+", then enter the UPI reference number below and send it to us.";
+    var cp=document.createElement("button");cp.type="button";cp.className="btn alt";cp.style.marginLeft="0";cp.textContent="Copy UPI ID";
+    cp.onclick=function(){try{navigator.clipboard.writeText(CONFIG.upiId);cp.textContent="Copied!"}catch(e){cp.textContent=CONFIG.upiId}};
+    var qr=document.createElement("div");qr.style.cssText="margin:12px 0;background:#fff;display:inline-block;padding:8px;border-radius:8px";
+    var ref=document.createElement("input");ref.placeholder="UPI reference number (12 digits)";ref.inputMode="numeric";
+    var sp=document.createElement("a");sp.className="btn";sp.style.marginTop="10px";sp.target="_blank";sp.rel="noopener";sp.textContent="I have paid - send on WhatsApp";
+    function upd(){sp.href="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent("Payment done\nComplaint ID: "+id+"\nAmount: ₹"+amt+"\nUPI ref: "+(ref.value.trim()||"-"))}
+    ref.oninput=upd;upd();
+    man.appendChild(t1);man.appendChild(t2);man.appendChild(cp);man.appendChild(document.createElement("br"));man.appendChild(qr);man.appendChild(document.createElement("br"));man.appendChild(ref);man.appendChild(document.createElement("br"));man.appendChild(sp);box.appendChild(man);
+    try{new QRCode(qr,{text:"upi://pay?"+q,width:150,height:150})}catch(e){qr.style.display="none"}
+  }else if(m==="off"){
+    box.appendChild(document.createTextNode("You chose to pay offline. Please pay ₹"+amt+" in cash to our technician after the service is completed. Complaint ID: "+id));
+    var d3=document.createElement("div");d3.className="actions";
+    var l3=document.createElement("a");l3.className="btn";l3.target="_blank";l3.rel="noopener";l3.textContent="Confirm on WhatsApp";
+    l3.href="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent("Offline payment selected\nComplaint ID: "+id+"\nAmount: ₹"+amt);
+    d3.appendChild(l3);box.appendChild(d3);a=null;
+  }else if(CONFIG.gatewayLink){
+    a.textContent="Continue to secure payment";a.href=CONFIG.gatewayLink;
+    box.appendChild(document.createTextNode("You’ll be taken to our secure payment page to pay ₹"+amt+"."));
+  }else{
+    box.appendChild(document.createTextNode("Card and net banking are not switched on yet. Please pay by UPI instead."));
+    a=null;
+  }
+  if(a){var d=document.createElement("div");d.className="actions";d.appendChild(a);box.appendChild(d);}
+};
+var rating=0;
+var stars=document.querySelectorAll("#stars button");
+stars.forEach(function(b,i){b.onclick=function(){rating=i+1;stars.forEach(function(s,j){s.classList.toggle("on",j<rating)});};});
+$("fb-btn").onclick=function(){
+  var n=$("fn").value.trim(),c=$("fc").value.trim(),t=$("ft").value.trim(),box=$("fb-msg");
+  box.style.display="block";box.innerHTML="";box.style.borderColor="";
+  if(!rating){box.style.borderColor="#c0392b";box.textContent="Please select a star rating.";return;}
+  var text="Customer feedback\nRating: "+rating+"/5\nName: "+(n||"-")+"\nComplaint ID: "+(c||"-")+"\nFeedback: "+(t||"-");
+  var b=document.createElement("b");b.textContent="Thank you for your feedback!";
+  box.appendChild(b);box.appendChild(document.createElement("br"));
+  box.appendChild(document.createTextNode("Tap below to send it to us."));
+  var act=document.createElement("div");act.className="actions";
+  var w=document.createElement("a");w.className="btn";w.target="_blank";w.rel="noopener";w.textContent="Send feedback on WhatsApp";
+  w.href="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(text);
+  act.appendChild(w);box.appendChild(act);
+};
+var REVIEWS=[]; // add real reviews here, e.g. {n:"Name",s:"AC not cooling - fixed",r:5,t:"Feedback text",d:"Nov 2026"}
+(function(){var box=$("rvlist");if(!REVIEWS.length){var p=document.createElement("p");p.className="note";p.style.margin="0";p.textContent="No reviews yet. Be the first to share your feedback below!";box.appendChild(p);return;}
+REVIEWS.forEach(function(x){var c=document.createElement("div");c.className="rv";var st=document.createElement("div");st.style.color="#f5a623";st.textContent="★★★★★".slice(0,x.r)+"☆☆☆☆☆".slice(0,5-x.r);var h=document.createElement("b");h.textContent=x.n+" · "+x.s;var t=document.createElement("p");t.textContent=x.t;var d=document.createElement("div");d.className="note";d.textContent=x.d;c.appendChild(st);c.appendChild(h);c.appendChild(t);c.appendChild(d);box.appendChild(c);});})();
+</script>
+</body>
+</html>
